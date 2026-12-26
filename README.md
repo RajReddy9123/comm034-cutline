@@ -21,7 +21,7 @@ Open http://127.0.0.1:5056. The local version uses an in-memory store that reset
 ## Requests
 
 - GET /examples returns three original, fictional captions. Each request to POST /api/proof carries one UTF-8 .txt file up to 256 KiB. Repeat check to choose any subset of words, starts and lengths. The browser accepts six files and starts up to three independent events at once. Cards retain selection order. A failed upload has its own error.
-- GET /api/edition runs queries against the last saved DuckDB edition. POST /api/edition with a JSON body containing issue set to true requests a new one. The method checks intent and offers no authentication.
+- GET /api/edition runs queries against the last saved SQL edition. POST /api/edition with a JSON body containing issue set to true requests a new one. The method checks intent and offers no authentication.
 - GET /status reports the active storage implementation, package fingerprint and timer setting.
 
 ```sh
@@ -36,7 +36,7 @@ copydesk.py scans tokens once and derives mean, median and population deviation 
 
 ledger.py hashes the raw bytes. The first three hexadecimal characters select a table partition. The full digest is the row key. A create-only reservation and conditional ETag updates coordinate competing writers. If a worker fails, an expired claim can be replaced after 60 seconds. A competing caller waits up to 15 seconds before asking for a retry. Version checks prevent stale overwrites. A crash or expiry can require a second scan. Invalidate or namespace the cache before changing token rules.
 
-press.py stores a compressed DuckDB database in a private blob. The manual and timed paths compare ready keys with previously published keys. Each transaction loads up to 32 unseen captions and the full vocabulary and opening counts. Each upload is conditional on the previous version. On conflict the publisher retries from a fresh snapshot, up to three attempts. A full key scan and complete database replacement still cost more as the corpus grows. For a larger desk, move to a change feed and independently partitioned analytical tables.
+press.py keeps a small relational reporting database in the private editions/desk-v2.dbz blob. A new database tries DuckDB and falls back to SQLite if the analytical library cannot open. The Azure deployment reported ImportError for DuckDB and uses SQLite. An existing edition keeps its engine. Failed opens stop the update so the stored data survives. GET /api/edition reports the active engine. The manual and timed paths compare ready keys with previously published keys. Each transaction loads up to 32 unseen captions and the full vocabulary and opening counts. Each upload is conditional on the previous version. On conflict the publisher retries from a fresh snapshot, up to three attempts. A full key scan and complete database replacement still cost more as the corpus grows. For a larger desk, move to a change feed and independently partitioned analytical tables.
 
 ### Repeat the benchmark
 

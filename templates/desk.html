@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutline / {{ 'Edition' if edition else 'Photo desk' }}</title>
+<link rel="stylesheet" href="/static/press.css">
+<script src="/static/desk.js" defer></script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="/"><i></i>Cutline</a>
+<nav><a href="/" {% if not edition %}aria-current="page"{% endif %}>Photo desk</a><a href="/edition" {% if edition %}aria-current="page"{% endif %}>Edition</a></nav>
+<span class="slug">SPORTS &nbsp; / &nbsp; PICTURE EDITOR</span></header>
+<main>
+{% if not edition %}
+<section class="splash">
+<div class="photo">
+<div class="micro"><span>ASSIGNMENT &nbsp; 06</span><span>ROAD CYCLING</span></div>
+<img src="/static/race.svg" alt="Original illustration of a rider climbing a mountain road at sunset">
+<div class="by"><strong>At the hairpin</strong><span>Hill climb &nbsp; / &nbsp; Sports desk</span></div>
+</div>
+<div class="brief">
+<span class="kicker">CAPTION PROOF</span>
+<h1>Three lines to fit<span>.</span></h1>
+<p>Compare caption drafts before the page goes to print. Each line holds 34 characters.</p>
+<div id="drop"><label class="pick" for="files">Choose files <b>↗</b></label><input id="files" type="file" accept=".txt,text/plain" multiple><button id="race" class="text">Try the race set</button>
+<small id="list">Drop up to six .txt files here &nbsp; / &nbsp; 256 KiB each</small></div>
+<fieldset><legend>Include in the proof</legend>
+<label><input value="words" type="checkbox" checked>Words</label><label><input value="starts" type="checkbox" checked>Openings</label><label><input value="lengths" type="checkbox" checked>Lengths</label></fieldset>
+<button class="go" id="compare">Compare drafts <span>→</span></button>
+<small>Fictional text only. Words can appear in the public edition.</small>
+</div>
+</section>
+<p id="notice" role="status"></p>
+<section id="proofs" hidden>
+<div class="row"><h2>On the page</h2><button class="text" id="top">Edit selection ↑</button></div>
+<div class="micro"><span>34 CHARACTERS × 3 LINES</span><span id="time"></span></div>
+<div id="cards"></div><div id="detail"></div>
+</section>
+{% else %}
+<section class="edition"><span class="kicker">PRINT ARCHIVE</span>
+<div class="row"><h1>The edition<span>.</span></h1><div><button id="refresh" class="text">Refresh</button><button class="go" id="publish">Publish drafts ↗</button></div></div>
+<p>Distinct drafts in the last saved edition. Unpublished proofs stay on the desk.</p>
+<p id="notice" role="status"></p>
+<div id="summary"></div>
+<div class="pair"><article><h3>Publication log</h3><div id="log"></div></article>
+<article><h3>Column space</h3><div id="space"></div></article></div>
+<div class="pair"><article><h3>Opening words</h3><div id="starts"></div></article><article><h3>Vocabulary</h3><div id="words"></div></article></div>
+<small>Uses count occurrences. Drafts count distinct captions containing the term. All times are UTC.</small></section>
+{% endif %}
+</main>
+<footer><strong>Cutline / Sports</strong><span>Proof format &nbsp; 34 × 3</span></footer>
+</body></html>

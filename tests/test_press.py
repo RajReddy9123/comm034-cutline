@@ -45,3 +45,16 @@ class PressRules(TestCase):
         publish(self.desk,"Manual")
         leader=next(r for r in read(self.desk)["terms"] if r["kind"]=="words")
         self.assertEqual((leader["token"],leader["hits"]),("zigzag",4))
+    def test_portable_sql(self):
+        with patch("press.analytical",side_effect=ImportError()):
+            self.assertEqual(read(self.desk)["fallback"], "ImportError")
+            self.assertEqual(publish(self.desk,"Manual"),1)
+        self.assertEqual(read(self.desk)["engine"],"SQLite")
+        self.assertEqual(read(self.desk)["totals"]["mean"],2)
+        self.assertEqual(publish(self.desk,"Timer"),0)
+
+    def test_no_replacement_on_failed_open(self):
+        self.desk.put("warehouse",None,b"bad data")
+        with self.assertRaises(Exception):
+            publish(self.desk,"Timer")
+        self.assertEqual(self.desk.fetch("warehouse")[1],b"bad data")

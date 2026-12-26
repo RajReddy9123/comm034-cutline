@@ -78,7 +78,15 @@ def site(store):
 
     @app.get("/api/edition")
     def report():
-        return read(store)
+        try:
+            return read(store)
+        except Exception as problem:
+            import traceback
+            trace = traceback.extract_tb(problem.__traceback__)
+            points = [x.name+"."+str(x.lineno) for x in trace
+                      if Path(x.filename).name in ("press.py","azure_store.py")]
+            return {"error":"Edition temporarily unavailable.",
+                    "stage":points,"condition":type(problem).__name__},503
 
     @app.post("/api/edition")
     def manual():

@@ -13,7 +13,7 @@ class Newsroom:
         self.table = TableClient(f"https://{account}.table.core.windows.net",
                                  "Proofs", credential=auth)
         self.blob = BlobClient(f"https://{account}.blob.core.windows.net",
-                               "editions", "print.duckdb", credential=auth)
+                               "editions", "desk-v2.dbz", credential=auth)
 
     def fetch(self, key):
         try:
